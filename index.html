@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Notes: Forces and Motion</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply the Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom scrollbar for a more modern look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; /* cool-gray-100 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1; /* indigo-500 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5; /* indigo-600 */
+        }
+        
+        /* Dark mode scrollbar */
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937; /* gray-800 */
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #818cf8; /* indigo-400 */
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #a5b4fc; /* indigo-300 */
+        }
+
+        /* Style for LaTeX-like math variables */
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: 600;
+            padding: 0 2px;
+            color: #ec4899; /* pink-500 */
+        }
+        .dark .math {
+            color: #f472b6; /* pink-400 */
+        }
+        
+        /* Animation for cards */
+        .study-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .study-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Dark mode card hover */
+        .dark .study-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2), 0 4px 6px -2px rgba(99, 102, 241, 0.1);
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Dark Mode Toggle (Optional but good for attractiveness) -->
+    <button id="theme-toggle" class="fixed top-4 right-4 z-50 p-3 rounded-full bg-white dark:bg-gray-800 text-yellow-500 dark:text-indigo-400 shadow-lg">
+        <i class="fas fa-sun" id="theme-icon-sun"></i>
+        <i class="fas fa-moon hidden" id="theme-icon-moon"></i>
+    </button>
+
+    <!-- Main Content Container -->
+    <div class="max-w-4xl mx-auto p-4 md:p-8">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-3">
+                <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    Unit 4: Forces and Motion
+                </span>
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400">Your interactive study guide</p>
+        </header>
+
+        <!-- 1. Introduction to Force -->
+        <section class="study-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-blue-600 dark:text-blue-400 flex items-center">
+                <i class="fas fa-person-pulling mr-3"></i>
+                1. Introduction to Force
+            </h2>
+            <p class="mb-4">A <strong class="text-blue-500 dark:text-blue-300">force</strong> is a <strong class="text-pink-500">push</strong> or a <strong class="text-pink-500">pull</strong> exerted on an object. Forces are necessary to make an object start moving, stop moving, or change its direction.</p>
+            
+            <ul class="space-y-3 mb-4">
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                    <div><strong class="font-semibold">SI Unit:</strong> The standard unit for force is the <strong class="font-semibold">newton (N)</strong>.</div>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                    <div><strong class="font-semibold">Key Properties:</strong> A force is described by two things:
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li><strong>Magnitude:</strong> The size or strength of the force (e.g., 10 N).</li>
+                            <li><strong>Direction:</strong> The way the force is being applied (e.g., to the right, upward).</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Visual Representation -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                <h4 class="font-semibold mb-2">Visual Representation:</h4>
+                <p class="text-sm mb-3">Forces are shown as arrows. The length shows magnitude, and the arrowhead shows direction.</p>
+                <div class="flex items-center space-x-8">
+                    <!-- Short Arrow -->
+                    <div>
+                        <svg width="100" height="20" viewBox="0 0 100 20" class="inline-block">
+                            <defs>
+                                <marker id="arrowhead-small" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" class="fill-current text-blue-500" />
+                                </marker>
+                            </defs>
+                            <line x1="0" y1="10" x2="40" y2="10" stroke-width="3" class="stroke-current text-blue-500" marker-end="url(#arrowhead-small)" />
+                        </svg>
+                        <span class="ml-2">Small Force (e.g., 5 N)</span>
+                    </div>
+                    <!-- Long Arrow -->
+                    <div>
+                        <svg width="150" height="20" viewBox="0 0 150 20" class="inline-block">
+                            <defs>
+                                <marker id="arrowhead-large" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" class="fill-current text-pink-500" />
+                                </marker>
+                            </defs>
+                            <line x1="0" y1="10" x2="90" y2="10" stroke-width="3" class="stroke-current text-pink-500" marker-end="url(#arrowhead-large)" />
+                        </svg>
+                        <span class="ml-2">Large Force (e.g., 10 N)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Scalar vs. Vector Quantities -->
+        <section class="study-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-purple-600 dark:text-purple-400 flex items-center">
+                <i class="fas fa-balance-scale mr-3"></i>
+                2. Scalar vs. Vector Quantities
+            </h2>
+            <p class="mb-4">Physical quantities can be divided into two main types:</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-max text-left rounded-lg overflow-hidden">
+                    <thead>
+                        <tr class="bg-gray-200 dark:bg-gray-700">
+                            <th class="p-4 font-semibold">Quantity Type</th>
+                            <th class="p-4 font-semibold">Description</th>
+                            <th class="p-4 font-semibold">Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-200 dark:border-gray-700">
+                            <td class="p-4 align-top"><strong class="text-lg text-purple-600 dark:text-purple-300">Scalar</strong></td>
+                            <td class="p-4 align-top">A quantity that has <strong class="font-semibold">only magnitude</strong> (size).</td>
+                            <td class="p-4 align-top">
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li>Mass (kg)</li>
+                                    <li>Length (m)</li>
+                                    <li>Speed (m/s)</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 align-top"><strong class="text-lg text-blue-600 dark:text-blue-300">Vector</strong></td>
+                            <td class="p-4 align-top">A quantity that has <strong class="font-semibold">both magnitude and direction</strong>.</td>
+                            <td class="p-4 align-top">
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li><strong>Force (N)</strong></li>
+                                    <li>Velocity (m/s to the right)</li>
+                                    <li>Weight (N, downward)</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. Resultant Force (Net Force) -->
+        <section class="study-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-green-600 dark:text-green-400 flex items-center">
+                <i class="fas fa-calculator mr-3"></i>
+                3. Resultant Force (Net Force)
+            </h2>
+            <p class="mb-4">Often, more than one force acts on an object at the same time. The <strong class="text-green-500 dark:text-green-300">resultant force</strong> (also called <strong class="font-semibold">net force</strong>) is the <strong class="font-semibold">single force</strong> that has the same effect as all the individual forces combined.</p>
+            
+            <div class="bg-green-100 dark:bg-green-900 border-l-4 border-green-500 text-green-800 dark:text-green-200 p-4 rounded-md">
+                <strong class="font-semibold">Key Formula:</strong> An object's change in motion (acceleration) depends on the resultant force: <span class="math">F<sub>R</sub> = ma</span> (where <span class="math">m</span> is mass and <span class="math">a</span> is acceleration).
+            </div>
+        </section>
+
+        <!-- 4. How to Calculate Resultant Force (Interactive) -->
+        <section class="study-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-600 dark:text-indigo-400 flex items-center">
+                <i class="fas fa-arrows-left-right-to-line mr-3"></i>
+                4. How to Calculate Resultant Force
+            </h2>
+            
+            <!-- Tab Buttons -->
+            <div class="mb-4 flex flex-wrap -mt-2">
+                <button class="tab-btn active-tab flex-grow m-2 px-4 py-3 font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-colors" data-target="panel-same">
+                    <i class="fas fa-arrows-right-to-line mr-2"></i> Same Direction
+                </button>
+                <button class="tab-btn inactive-tab flex-grow m-2 px-4 py-3 font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-colors" data-target="panel-opposite">
+                    <i class="fas fa-exchange-alt mr-2"></i> Opposite Directions
+                </button>
+                <button class="tab-btn inactive-tab flex-grow m-2 px-4 py-3 font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-colors" data-target="panel-balanced">
+                    <i class="fas fa-equals mr-2"></i> Balanced Forces
+                </button>
+                <button class="tab-btn inactive-tab flex-grow m-2 px-4 py-3 font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-colors" data-target="panel-perpendicular">
+                    <i class="fas fa-draw-polygon mr-2"></i> Perpendicular
+                </button>
+            </div>
+            
+            <!-- Tab Panels -->
+            <div class="bg-gray-100 dark:bg-gray-900 p-5 rounded-lg">
+                <!-- Panel 1: Same Direction -->
+                <div id="panel-same" class="tab-panel">
+                    <h3 class="text-xl font-semibold mb-2">Forces in the Same Direction</h3>
+                    <p class="mb-2"><strong class="font-semibold">Rule:</strong> Add the magnitudes of the forces together.</p>
+                    <p class="mb-2"><strong class="font-semibold">Direction:</strong> The resultant force is in the same direction as the individual forces.</p>
+                    <p class="mb-2"><strong class="font-semibold">Formula:</strong> <span class="math">F<sub>R</sub> = F<sub>1</sub> + F<sub>2</sub></span></p>
+                    <div class="mt-4 p-3 bg-indigo-100 dark:bg-indigo-900 rounded">
+                        <strong>Example:</strong> Pushing a car.
+                        <ul class="list-disc list-inside ml-4">
+                            <li>Person 1: 12 N (right)</li>
+                            <li>Person 2: 6 N (right)</li>
+                            <li><strong>Resultant Force:</strong> 12 N + 6 N = <strong class="text-indigo-600 dark:text-indigo-300">18 N (to the right)</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Panel 2: Opposite Directions -->
+                <div id="panel-opposite" class="tab-panel hidden">
+                    <h3 class="text-xl font-semibold mb-2">Forces in Opposite Directions</h3>
+                    <p class="mb-2"><strong class="font-semibold">Rule:</strong> Subtract the smaller magnitude from the larger magnitude.</p>
+                    <p class="mb-2"><strong class="font-semibold">Direction:</strong> The resultant force is in the direction of the <strong class="font-semibold">larger force</strong>.</p>
+                    <p class="mb-2"><strong class="font-semibold">Formula:</strong> <span class="math">F<sub>R</sub> = F<sub>1</sub> - F<sub>2</sub></span> (assigning +/- to directions)</p>
+                    <div class="mt-4 p-3 bg-indigo-100 dark:bg-indigo-900 rounded">
+                        <strong>Example:</strong> Tug of war.
+                        <ul class="list-disc list-inside ml-4">
+                            <li>Boy A: 10 N (right)</li>
+                            <li>Boy B: 8 N (left)</li>
+                            <li><strong>Resultant Force:</strong> 10 N - 8 N = <strong class="text-indigo-600 dark:text-indigo-300">2 N (to the right)</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Balanced Forces -->
+                <div id="panel-balanced" class="tab-panel hidden">
+                    <h3 class="text-xl font-semibold mb-2">Special Case: Balanced Forces</h3>
+                    <p class="mb-2"><strong class="font-semibold">Condition:</strong> Forces in opposite directions are <strong class="font-semibold">equal in magnitude</strong>.</p>
+                    <p class="mb-2"><strong class="font-semibold">Resultant Force:</strong> <span class="math">F<sub>R</sub> = 0 N</span></p>
+                    <div class="mt-4 p-3 bg-indigo-100 dark:bg-indigo-900 rounded">
+                        <strong>Effect on Motion:</strong> No change in motion.
+                        <ul class="list-disc list-inside ml-4">
+                            <li>If at rest, it <strong class="text-indigo-600 dark:text-indigo-300">remains at rest</strong>.</li>
+                            <li>If moving, it continues at a <strong class="text-indigo-600 dark:text-indigo-300">constant velocity</strong> (Inertia).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Perpendicular -->
+                <div id="panel-perpendicular" class="tab-panel hidden">
+                    <h3 class="text-xl font-semibold mb-2">Forces in Perpendicular Directions (at 90°)</h3>
+                    <p class="mb-2"><strong class="font-semibold">Rule:</strong> The resultant force is the <strong class="font-semibold">diagonal</strong> of the rectangle formed by the force vectors.</p>
+                    <p class="mb-2"><strong class="font-semibold">Magnitude Formula:</strong> Use the <strong class="font-semibold">Pythagorean Theorem</strong>: <span class="math">F<sub>R</sub> = &radic;(F<sub>1</sub>&sup2; + F<sub>2</sub>&sup2;)</span></p>
+                    <div class="mt-4 p-3 bg-indigo-100 dark:bg-indigo-900 rounded">
+                        <strong>Example:</strong>
+                        <ul class="list-disc list-inside ml-4">
+                            <li>Force 1: 4 N (East)</li>
+                            <li>Force 2: 3 N (South)</li>
+                            <li><strong>Resultant Force:</strong> &radic;(4&sup2; + 3&sup2;) = &radic;(16 + 9) = &radic;25 = <strong class="text-indigo-600 dark:text-indigo-300">5 N (to the southeast)</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. Summary Table -->
+        <section class="study-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-pink-600 dark:text-pink-400 flex items-center">
+                <i class="fas fa-table-list mr-3"></i>
+                5. Summary of Calculations
+            </h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-max text-left rounded-lg overflow-hidden">
+                    <thead>
+                        <tr class="bg-gray-200 dark:bg-gray-700">
+                            <th class="p-4 font-semibold">Force Directions</th>
+                            <th class="p-4 font-semibold">How to Calculate Magnitude</th>
+                            <th class="p-4 font-semibold">Resultant Direction</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                        <tr>
+                            <td class="p-4 font-medium">Same Direction</td>
+                            <td class="p-4"><span class="math">F<sub>R</sub> = F<sub>1</sub> + F<sub>2</sub></span></td>
+                            <td class="p-4">Same as the individual forces.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium">Opposite Directions</td>
+                            <td class="p-4"><span class="math">F<sub>R</sub> = F<sub>larger</sub> - F<sub>smaller</sub></span></td>
+                            <td class="p-4">Same as the larger force.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium">Balanced</td>
+                            <td class="p-4"><span class="math">F<sub>R</sub> = 0</span></td>
+                            <td class="p-4">No resultant force (no change in motion).</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium">Perpendicular (90°)</td>
+                            <td class="p-4"><span class="math">F<sub>R</sub> = &radic;(F<sub>1</sub>&sup2; + F<sub>2</sub>&sup2;)</span></td>
+                            <td class="p-4">Along the diagonal.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div> <!-- /end main container -->
+
+    <footer class="text-center p-6 text-gray-500 dark:text-gray-400 text-sm">
+        Interactive Study Guide &copy; 2025.
+    </footer>
+
+    <script>
+        // --- Tabbed Interface Logic ---
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        
+        // Style classes for tabs
+        const activeClasses = ['bg-indigo-600', 'text-white'];
+        const inactiveClasses = ['bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-300', 'dark:hover:bg-gray-600'];
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetPanelId = button.getAttribute('data-target');
+                
+                // Update button styles
+                tabButtons.forEach(btn => {
+                    btn.classList.remove(...activeClasses);
+                    btn.classList.add(...inactiveClasses);
+                });
+                button.classList.add(...activeClasses);
+                button.classList.remove(...inactiveClasses);
+                
+                // Hide all panels
+                tabPanels.forEach(panel => {
+                    panel.classList.add('hidden');
+                });
+                
+                // Show target panel
+                document.getElementById(targetPanelId).classList.remove('hidden');
+            });
+        });
+
+        // --- Dark Mode Toggle Logic ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+        const userPref = localStorage.getItem('theme');
+
+        // Apply initial theme
+        if (userPref === 'dark' || (!userPref && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            moonIcon.classList.remove('hidden');
+            sunIcon.classList.add('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            moonIcon.classList.add('hidden');
+            sunIcon.classList.remove('hidden');
+        }
+
+        // Add click listener
+        themeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                // Switch to light
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+            } else {
+                // Switch to dark
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                moonIcon.classList.remove('hidden');
+                sunIcon.classList.add('hidden');
+            }
+        });
+
+    </script>
+</body>
+</html>
